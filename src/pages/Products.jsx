@@ -589,6 +589,7 @@ export default function Products() {
                     <p className="text-xs font-bold tracking-[0.25em] text-amber-600">
                       {language === "FR"
                         ? "GRAINES SÈCHES DE LÉGUMINEUSES (Phaseolus lunatus L.)"
+                        
                         : "DRIED LEGUME SEEDS (Phaseolus lunatus L.)"}
                     </p>
                     <h2 className="mt-4 text-3xl font-bold leading-tight text-blue-950 sm:text-4xl">
@@ -708,6 +709,7 @@ export default function Products() {
                   </p>
                 </div>
               </section>
+              
             ) : selectedCategory === "anis" ? (
               <section className="mt-12 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 {/* Présentation principale de l'anis étoilé */}
@@ -740,10 +742,10 @@ export default function Products() {
 
                   <div className="flex flex-col justify-center px-6 py-9 sm:px-10 sm:py-12 lg:px-12">
                     <p className="text-xs font-bold tracking-[0.25em] text-amber-600">
-                      {language === "FR" ? "ÉPICE — ANIS ÉTOILÉ" : "SPICE — STAR ANISE"}
+                      {language === "FR" ? "ÉPICE — ANIS ÉTOILÉ OU BADIANE" : "SPICE — STAR ANISE OR BADIANE"}
                     </p>
                     <h2 className="mt-4 text-3xl font-bold leading-tight text-blue-950 sm:text-4xl">
-                      {language === "FR" ? "Anis étoilé" : "Star Anise"}
+                      {language === "FR" ? "Anis étoilé ou Badiane" : "Star Anise or Badiane"}
                     </h2>
                     <div className="mt-6 h-1 w-16 bg-amber-400" />
                     <p className="mt-6 text-base leading-8 text-slate-600">
@@ -856,6 +858,108 @@ export default function Products() {
                       : "Specifications, available volumes and delivery terms are to be confirmed during the business enquiry."}
                   </p>
                 </div>
+
+                {/* POUDRE D'ANIS ÉTOILÉ */}
+                <div className="border-t border-slate-200 px-6 py-10 sm:px-10">
+                  <div className="mx-auto max-w-4xl text-center">
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-600">
+                      {language === "FR" ? "PRODUIT MOULU" : "GROUND PRODUCT"}
+                    </p>
+
+                    <h3 className="mt-3 text-2xl font-bold text-blue-950 sm:text-3xl">
+                      {language === "FR"
+                        ? "Poudre d'Anis étoilé"
+                        : "Star Anise Powder"}
+                    </h3>
+
+                    <div className="mx-auto mt-5 h-1 w-16 bg-amber-400" />
+
+                    <p className="mt-6 text-base leading-8 text-slate-600">
+                      {language === "FR"
+                        ? "La poudre d'Anis étoilé est obtenue à partir de fruits d'anis étoilé finement moulus. Elle conserve le parfum aromatique caractéristique de cette épice et peut être utilisée comme ingrédient dans différentes préparations culinaires et boissons."
+                        : "Star anise powder is obtained from finely ground star anise fruits. It retains the characteristic aromatic fragrance of this spice and can be used as an ingredient in various culinary preparations and beverages."}
+                    </p>
+
+                    <p className="mt-4 text-base leading-8 text-slate-600">
+                      {language === "FR"
+                        ? "Premium World Services propose ce produit dans sa sélection d'épices destinée aux partenaires commerciaux et aux acheteurs internationaux. Les spécifications, le conditionnement et les disponibilités peuvent être étudiés selon les besoins de chaque acheteur."
+                        : "Premium World Services offers this product as part of its spice selection for business partners and international buyers. Specifications, packaging and availability can be discussed according to each buyer's requirements."}
+                    </p>
+                  </div>
+
+                  {/* Galerie photos de la poudre d'anis */}
+                  <div className="mt-10">
+                    <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-amber-600">
+                      {language === "FR"
+                        ? "Galerie — Poudre d'Anis étoilé"
+                        : "Gallery — Star Anise Powder"}
+                    </p>
+
+                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                      {[
+                        {
+                          src: "/images/poudre-anis.jpg",
+                          alt: language === "FR"
+                            ? "Poudre d'anis étoilé"
+                            : "Star anise powder"
+                        },
+                        {
+                          src: "/images/poudre-anis-etoile.jpeg",
+                          alt: language === "FR"
+                            ? "Poudre d'anis étoilé moulue"
+                            : "Ground star anise powder"
+                        },
+                        {
+                          src: "/images/moulu-anis.jpg",
+                          alt: language === "FR"
+                            ? "Anis étoilé moulu"
+                            : "Ground star anise"
+                        }
+                      ].map((photo) => (
+                        <button
+                          key={photo.src}
+                          type="button"
+                          onClick={() => setLightboxImage(photo)}
+                          className="group relative overflow-hidden rounded-xl bg-slate-100 text-left focus:outline-none focus:ring-4 focus:ring-amber-300"
+                          aria-label={
+                            language === "FR"
+                              ? `Agrandir : ${photo.alt}`
+                              : `Enlarge: ${photo.alt}`
+                          }
+                        >
+                          <img
+                            src={photo.src}
+                            alt={photo.alt}
+                            loading="lazy"
+                            className="h-64 w-full object-cover transition duration-500 group-hover:scale-105"
+                          />
+
+                          <span className="absolute bottom-3 right-3 rounded-full bg-blue-950/85 px-3 py-2 text-xs font-bold text-white">
+                            ⤢ {language === "FR" ? "Agrandir" : "Enlarge"}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Contact pour la poudre d'anis */}
+                  <div className="mt-10 text-center">
+                    <a
+                      href={`mailto:${email}?subject=${encodeURIComponent(
+                        language === "FR"
+                          ? "Demande d'informations - Poudre d'Anis étoilé"
+                          : "Product enquiry - Star Anise Powder"
+                      )}`}
+                      className="inline-flex items-center justify-center gap-3 bg-amber-400 px-6 py-4 text-sm font-bold text-blue-950 transition hover:bg-amber-300"
+                    >
+                      {language === "FR"
+                        ? "Demander des informations"
+                        : "Request information"}
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </div>
+
               </section>
             ) : (
               <div className="mt-10 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
