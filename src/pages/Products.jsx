@@ -5,6 +5,7 @@ export default function Products() {
   const [language, setLanguage] = useState("FR");
   const [selectedCategory, setSelectedCategory] = useState("vanille");
   const [lightboxImage, setLightboxImage] = useState(null);
+  const [spicesOpen, setSpicesOpen] = useState(false);
 
   const content = {
     FR: {
@@ -107,6 +108,40 @@ export default function Products() {
       location: "Madagascar",
       copyright: "Tous droits réservés.",
       footerProducts: "Vanille et produits agricoles",
+
+      cinnamonMenu: "Cannelle",
+
+      cinnamonTitle: "Cannelle",
+      cinnamonSubtitle: "ÉPICE — CANNELLE",
+      cinnamonDescription:
+        "La cannelle est une épice aromatique appréciée pour son parfum caractéristique. Premium World Services la présente dans sa sélection de produits agricoles de Madagascar destinée aux partenaires commerciaux et aux acheteurs internationaux.",
+      cinnamonDescription2:
+        "Elle peut être utilisée dans différentes préparations culinaires, pâtisseries et boissons. Les caractéristiques recherchées peuvent être définies selon les besoins de chaque acheteur.",
+      cinnamonDescription3:
+        "Pour connaître les disponibilités, les spécifications, le conditionnement et les conditions commerciales, nous vous invitons à contacter notre équipe.",
+      cinnamonGallery: "Galerie photos",
+      cinnamonInformation: "Informations sur notre cannelle",
+      cinnamonCategory: "Épice",
+      cinnamonAppearance: "Écorce aromatique séchée",
+      cinnamonUses: "Préparations culinaires, pâtisseries et boissons",
+      cinnamonPackaging: "À confirmer selon la demande",
+
+      
+      cloveMenu: "Girofle",
+      cloveTitle: "Girofle de Madagascar",
+      cloveSubtitle: "ÉPICE — GIROFLE",
+      cloveDescription:
+        "Le girofle est une épice aromatique reconnue pour son parfum intense et caractéristique. Premium World Services le présente dans sa sélection de produits agricoles de Madagascar destinée aux partenaires commerciaux et aux acheteurs internationaux.",
+      cloveDescription2:
+        "Il peut être utilisé dans différentes préparations culinaires et boissons pour apporter une note aromatique distinctive. Les caractéristiques recherchées peuvent être définies selon les besoins de chaque acheteur.",
+      cloveDescription3:
+        "Pour connaître les disponibilités, les spécifications, le conditionnement et les conditions commerciales, nous vous invitons à contacter notre équipe.",
+      cloveGallery: "Galerie photos",
+      cloveInformation: "Informations sur notre girofle",
+      cloveCategory: "Épice",
+      cloveAppearance: "Boutons floraux séchés",
+      cloveUses: "Préparations culinaires et boissons",
+      clovePackaging: "À confirmer selon la demande",
     },
     EN: {
       home: "Home",
@@ -210,6 +245,40 @@ export default function Products() {
       location: "Madagascar",
       copyright: "All rights reserved.",
       footerProducts: "Vanilla and agricultural products",
+
+      cinnamonMenu: "Cinnamon",
+
+      cinnamonTitle: "Cinnamon",
+      cinnamonSubtitle: "SPICE — CINNAMON",
+      cinnamonDescription:
+        "Cinnamon is an aromatic spice valued for its distinctive fragrance. Premium World Services presents it as part of its selection of agricultural products from Madagascar for business partners and international buyers.",
+      cinnamonDescription2:
+        "It can be used in various culinary preparations, pastries and beverages. Desired product characteristics can be defined according to each buyer's requirements.",
+      cinnamonDescription3:
+        "For information about availability, specifications, packaging and commercial terms, please contact our team.",
+      cinnamonGallery: "Photo gallery",
+      cinnamonInformation: "About our cinnamon",
+      cinnamonCategory: "Spice",
+      cinnamonAppearance: "Dried aromatic bark",
+      cinnamonUses: "Culinary preparations, pastries and beverages",
+      cinnamonPackaging: "To be confirmed according to the enquiry",
+
+            
+      cloveMenu: "Cloves",
+      cloveTitle: "Madagascar Cloves",
+      cloveSubtitle: "SPICE — CLOVES",
+      cloveDescription:
+        "Cloves are an aromatic spice known for their intense and distinctive fragrance. Premium World Services presents them as part of its selection of agricultural products from Madagascar for business partners and international buyers.",
+      cloveDescription2:
+        "They can be used in various culinary preparations and beverages to provide a distinctive aromatic note. Desired product characteristics can be defined according to each buyer's requirements.",
+      cloveDescription3:
+        "For information about availability, specifications, packaging and commercial terms, please contact our team.",
+      cloveGallery: "Photo gallery",
+      cloveInformation: "About our cloves",
+      cloveCategory: "Spice",
+      cloveAppearance: "Dried flower buds",
+      cloveUses: "Culinary preparations and beverages",
+      clovePackaging: "To be confirmed according to the enquiry",
     },
   };
 
@@ -411,11 +480,157 @@ export default function Products() {
   // Remplacez cette adresse par l'adresse e-mail officielle de l'entreprise.
   const email = "contact@premium-world-services.com";
 
+  // Les épices sont regroupées dans un sous-menu afin de garder une navigation claire.
   const menus = [
     { id: "vanille", label: t.vanillaMenu },
     { id: "pois-cap", label: t.peasMenu },
-    { id: "anis", label: t.anisMenu },
   ];
+
+  const spiceMenus = [
+    { id: "anis", label: t.anisMenu },
+    { id: "cannelle", label: t.cinnamonMenu },
+    { id: "girofle", label: t.cloveMenu },
+    { id: "gingembre", label: language === "FR" ? "Gingembre" : "Ginger" },
+    { id: "curcuma", label: language === "FR" ? "Curcuma" : "Turmeric" },
+    { id: "poivre-noir", label: language === "FR" ? "Poivre noir" : "Black pepper" },
+    { id: "poivre-blanc", label: language === "FR" ? "Poivre blanc" : "White pepper" },
+    { id: "coriandre", label: language === "FR" ? "Coriandre" : "Coriander" },
+    { id: "muscade", label: language === "FR" ? "Noix de muscade" : "Nutmeg" },
+    { id: "piments", label: language === "FR" ? "Piments" : "Chili peppers" },
+  ];
+
+  // Fiches réutilisables pour les nouvelles épices.
+  // Les images suivent la convention /images/<nom-du-produit>.jpg.
+  const additionalSpices = {
+    gingembre: {
+      title: language === "FR" ? "Gingembre de Madagascar" : "Madagascar Ginger",
+      subtitle: language === "FR" ? "ÉPICE — GINGEMBRE" : "SPICE — GINGER",
+      image: "/images/gingembre.jpg",
+      description: language === "FR"
+        ? [
+            "Le gingembre est un rhizome aromatique apprécié pour sa saveur chaude et légèrement piquante. Premium World Services le présente dans sa sélection de produits agricoles de Madagascar destinée aux partenaires commerciaux et aux acheteurs internationaux.",
+            "Il peut être utilisé frais, séché ou moulu dans différentes préparations culinaires et boissons. La présentation et les caractéristiques recherchées peuvent être définies selon les besoins de chaque acheteur.",
+            "Pour connaître les disponibilités, les spécifications, le conditionnement et les conditions commerciales, nous vous invitons à contacter notre équipe."
+          ]
+        : [
+            "Ginger is an aromatic rhizome valued for its warm, slightly pungent flavour. Premium World Services presents it as part of its selection of agricultural products from Madagascar for business partners and international buyers.",
+            "It can be used fresh, dried or ground in various culinary preparations and beverages. Product presentation and desired characteristics can be defined according to each buyer's requirements.",
+            "For information about availability, specifications, packaging and commercial terms, please contact our team."
+          ],
+      appearance: language === "FR" ? "Rhizome frais ou séché" : "Fresh or dried rhizome",
+      uses: language === "FR" ? "Préparations culinaires et boissons" : "Culinary preparations and beverages",
+    },
+    curcuma: {
+      title: language === "FR" ? "Curcuma de Madagascar" : "Madagascar Turmeric",
+      subtitle: language === "FR" ? "ÉPICE — CURCUMA" : "SPICE — TURMERIC",
+      image: "/images/curcuma.jpg",
+      description: language === "FR"
+        ? [
+            "Le curcuma est un rhizome connu pour sa couleur jaune-orangée et son arôme caractéristique. Premium World Services le présente dans sa sélection de produits agricoles de Madagascar destinée aux partenaires commerciaux et aux acheteurs internationaux.",
+            "Il est notamment proposé sous forme de rhizome séché ou de poudre et peut être utilisé dans diverses préparations culinaires. Les spécifications peuvent être étudiées selon les besoins de chaque acheteur.",
+            "Pour connaître les disponibilités, les spécifications, le conditionnement et les conditions commerciales, veuillez contacter notre équipe."
+          ]
+        : [
+            "Turmeric is a rhizome known for its yellow-orange colour and characteristic aroma. Premium World Services presents it as part of its selection of agricultural products from Madagascar for business partners and international buyers.",
+            "It can be supplied as a dried rhizome or powder and used in various culinary preparations. Specifications can be discussed according to each buyer's requirements.",
+            "For information about availability, specifications, packaging and commercial terms, please contact our team."
+          ],
+      appearance: language === "FR" ? "Rhizome séché ou poudre jaune-orangée" : "Dried rhizome or yellow-orange powder",
+      uses: language === "FR" ? "Cuisine, mélanges d’épices et assaisonnements" : "Cooking, spice blends and seasonings",
+    },
+    "poivre-noir": {
+      title: language === "FR" ? "Poivre noir" : "Black Pepper",
+      subtitle: language === "FR" ? "ÉPICE — POIVRE NOIR" : "SPICE — BLACK PEPPER",
+      image: "/images/poivre-noir.jpg",
+      description: language === "FR"
+        ? [
+            "Le poivre noir est une épice obtenue à partir de baies séchées du poivrier. Il est apprécié pour son arôme prononcé et sa saveur piquante.",
+            "Il peut être proposé en grains ou moulu pour différentes utilisations culinaires. Les caractéristiques et le conditionnement peuvent être définis selon les besoins de chaque acheteur.",
+            "Pour connaître les disponibilités et les conditions commerciales, nous vous invitons à contacter notre équipe."
+          ]
+        : [
+            "Black pepper is a spice obtained from dried peppercorns. It is valued for its pronounced aroma and pungent flavour.",
+            "It can be supplied whole or ground for various culinary uses. Product characteristics and packaging can be defined according to each buyer's requirements.",
+            "For information about availability and commercial terms, please contact our team."
+          ],
+      appearance: language === "FR" ? "Baies séchées, entières ou moulues" : "Dried peppercorns, whole or ground",
+      uses: language === "FR" ? "Assaisonnement et préparations culinaires" : "Seasoning and culinary preparations",
+    },
+    "poivre-blanc": {
+      title: language === "FR" ? "Poivre blanc" : "White Pepper",
+      subtitle: language === "FR" ? "ÉPICE — POIVRE BLANC" : "SPICE — WHITE PEPPER",
+      image: "/images/poivre-blanc.jpg",
+      description: language === "FR"
+        ? [
+            "Le poivre blanc est obtenu à partir de baies de poivrier dont l’enveloppe extérieure a été retirée après traitement. Il est apprécié pour son arôme et sa saveur piquante.",
+            "Il peut être commercialisé en grains ou moulu et utilisé dans différentes préparations culinaires. Les spécifications et le conditionnement sont à définir selon la demande.",
+            "Pour connaître les disponibilités et les conditions commerciales, veuillez contacter notre équipe."
+          ]
+        : [
+            "White pepper is obtained from pepper berries whose outer skin has been removed after processing. It is valued for its aroma and pungent flavour.",
+            "It can be supplied whole or ground and used in various culinary preparations. Specifications and packaging are to be defined according to the enquiry.",
+            "For information about availability and commercial terms, please contact our team."
+          ],
+      appearance: language === "FR" ? "Baies séchées claires, entières ou moulues" : "Light-coloured dried peppercorns, whole or ground",
+      uses: language === "FR" ? "Sauces, assaisonnements et préparations culinaires" : "Sauces, seasoning and culinary preparations",
+    },
+    coriandre: {
+      title: language === "FR" ? "Coriandre" : "Coriander",
+      subtitle: language === "FR" ? "ÉPICE — CORIANDRE" : "SPICE — CORIANDER",
+      image: "/images/coriandre.jpg",
+      description: language === "FR"
+        ? [
+            "La coriandre est une plante aromatique dont les feuilles et les graines sont utilisées en cuisine. Ses graines séchées sont appréciées pour leur parfum doux et légèrement épicé.",
+            "Les graines peuvent être proposées entières ou moulues pour différents usages culinaires et mélanges d’épices. La présentation souhaitée peut être définie selon la demande.",
+            "Pour connaître les disponibilités, les spécifications et le conditionnement, contactez notre équipe."
+          ]
+        : [
+            "Coriander is an aromatic plant whose leaves and seeds are used in cooking. Its dried seeds are valued for their mild, slightly spicy aroma.",
+            "The seeds can be supplied whole or ground for culinary uses and spice blends. The desired presentation can be defined according to the enquiry.",
+            "For information about availability, specifications and packaging, please contact our team."
+          ],
+      appearance: language === "FR" ? "Graines séchées, entières ou moulues" : "Dried seeds, whole or ground",
+      uses: language === "FR" ? "Préparations culinaires et mélanges d’épices" : "Culinary preparations and spice blends",
+    },
+    muscade: {
+      title: language === "FR" ? "Noix de muscade" : "Nutmeg",
+      subtitle: language === "FR" ? "ÉPICE — NOIX DE MUSCADE" : "SPICE — NUTMEG",
+      image: "/images/noix-muscade.jpg",
+      description: language === "FR"
+        ? [
+            "La noix de muscade est une épice aromatique issue du fruit du muscadier. Elle est appréciée pour son parfum chaud et caractéristique.",
+            "Elle peut être proposée entière ou moulue et utilisée dans des préparations culinaires, pâtisseries et boissons. Les caractéristiques et le conditionnement peuvent être étudiés selon la demande.",
+            "Pour connaître les disponibilités et les conditions commerciales, nous vous invitons à contacter notre équipe."
+          ]
+        : [
+            "Nutmeg is an aromatic spice obtained from the fruit of the nutmeg tree. It is valued for its warm, distinctive fragrance.",
+            "It can be supplied whole or ground and used in culinary preparations, baking and beverages. Product characteristics and packaging can be discussed according to the enquiry.",
+            "For information about availability and commercial terms, please contact our team."
+          ],
+      appearance: language === "FR" ? "Graine séchée, entière ou moulue" : "Dried seed, whole or ground",
+      uses: language === "FR" ? "Cuisine, pâtisserie et boissons" : "Cooking, baking and beverages",
+    },
+    piments: {
+      title: language === "FR" ? "Piments de Madagascar" : "Madagascar Chili Peppers",
+      subtitle: language === "FR" ? "ÉPICE — PIMENTS" : "SPICE — CHILI PEPPERS",
+      image: "/images/piments.jpg",
+      description: language === "FR"
+        ? [
+            "Les piments sont des fruits de plantes du genre Capsicum, appréciés pour leur saveur relevée et leur intensité variable.",
+            "Ils peuvent être présentés frais, séchés ou moulus selon les besoins. La variété, le niveau de piquant, les spécifications et le conditionnement sont à confirmer avec l’acheteur.",
+            "Pour connaître les disponibilités et les conditions commerciales, veuillez contacter notre équipe."
+          ]
+        : [
+            "Chili peppers are fruits of plants in the Capsicum genus, valued for their heat and varying levels of pungency.",
+            "They can be supplied fresh, dried or ground according to requirements. Variety, heat level, specifications and packaging are to be confirmed with the buyer.",
+            "For information about availability and commercial terms, please contact our team."
+          ],
+      appearance: language === "FR" ? "Fruits frais, séchés ou moulus" : "Fresh, dried or ground fruits",
+      uses: language === "FR" ? "Assaisonnement, sauces et préparations culinaires" : "Seasoning, sauces and culinary preparations",
+    },
+  };
+
+  const selectedSpice = additionalSpices[selectedCategory];
 
   const selectedProducts = products.filter(
     (product) => product.categoryId === selectedCategory
@@ -536,17 +751,60 @@ export default function Products() {
                     <button
                       key={menu.id}
                       type="button"
-                      onClick={() => setSelectedCategory(menu.id)}
+                      onClick={() => {
+                        setSelectedCategory(menu.id);
+                        setSpicesOpen(false);
+                      }}
                       className={`border px-5 py-3 text-sm font-bold transition sm:px-7 ${
                         selectedCategory === menu.id
                           ? "border-blue-950 bg-blue-950 text-white"
-                          : "border-slate-300 bg-white text-slate-700 hover:border-amber-400 hover:text-blue-950 "
+                          : "border-slate-300 bg-white text-slate-700 hover:border-amber-400 hover:text-blue-950"
                       }`}
                       aria-pressed={selectedCategory === menu.id}
                     >
                       {menu.label}
                     </button>
                   ))}
+
+                  <div className="relative">
+                    <button
+                      type="button"
+                      onClick={() => setSpicesOpen((open) => !open)}
+                      className={`flex items-center gap-3 border px-5 py-3 text-sm font-bold transition sm:px-7 ${
+                        spiceMenus.some((item) => item.id === selectedCategory)
+                          ? "border-blue-950 bg-blue-950 text-white"
+                          : "border-slate-300 bg-white text-slate-700 hover:border-amber-400 hover:text-blue-950"
+                      }`}
+                      aria-expanded={spicesOpen}
+                      aria-haspopup="true"
+                    >
+                      {language === "FR" ? "Épices" : "Spices"}
+                      <span aria-hidden="true" className={`transition ${spicesOpen ? "rotate-180" : ""}`}>⌄</span>
+                    </button>
+
+                    {spicesOpen && (
+                      <div className="absolute left-1/2 top-full z-50 mt-2 max-h-[65vh] w-60 -translate-x-1/2 overflow-y-auto border border-slate-200 bg-white py-2 shadow-xl">
+                        {spiceMenus.map((menu) => (
+                          <button
+                            key={menu.id}
+                            type="button"
+                            onClick={() => {
+                              setSelectedCategory(menu.id);
+                              setSpicesOpen(false);
+                            }}
+                            className={`block w-full px-5 py-3 text-left text-sm font-semibold transition ${
+                              selectedCategory === menu.id
+                                ? "bg-blue-950 text-white"
+                                : "text-slate-700 hover:bg-amber-50 hover:text-blue-950"
+                            }`}
+                            aria-pressed={selectedCategory === menu.id}
+                          >
+                            {menu.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -894,7 +1152,7 @@ export default function Products() {
                         ? "Galerie — Poudre d'Anis étoilé"
                         : "Gallery — Star Anise Powder"}
                     </p>
-
+    
                     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                       {[
                         {
@@ -961,8 +1219,498 @@ export default function Products() {
                 </div>
 
               </section>
-            ) : (
-              <div className="mt-10 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              
+      ) : selectedCategory === "cannelle" ? (
+
+          <section className="mt-12 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+
+            {/* Présentation principale */}
+
+            <div className="grid lg:grid-cols-2">
+
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxImage({
+                    src: "/images/cannelle.jpg",
+                    alt: t.cinnamonTitle,
+                  })
+                }
+                className="group relative block min-h-[300px] cursor-zoom-in overflow-hidden bg-slate-100 text-left lg:min-h-[480px]"
+                aria-label={
+                  language === "FR"
+                    ? "Agrandir la photo de cannelle"
+                    : "Enlarge cinnamon photo"
+                }
+              >
+                <img
+                  src="/images/cannelle.jpg"
+                  alt={t.cinnamonTitle}
+                  className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+
+                <span className="absolute right-4 top-4 rounded-full bg-blue-950/85 px-4 py-2 text-xs font-bold text-white shadow">
+                  {language === "FR"
+                    ? "Cliquer pour agrandir ⤢"
+                    : "Click to enlarge ⤢"}
+                </span>
+
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/70 to-transparent p-6 sm:p-8">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/95 px-4 py-2 text-xs font-bold uppercase tracking-widest text-blue-950">
+                    <span className="h-2 w-2 rounded-full bg-amber-500" />
+                    {language === "FR"
+                      ? "Origine Madagascar"
+                      : "Origin Madagascar"}
+                  </span>
+                </div>
+              </button>
+
+              {/* Texte descriptif */}
+
+              <div className="flex flex-col justify-center px-6 py-9 sm:px-10 sm:py-12 lg:px-12">
+
+                <p className="text-xs font-bold tracking-[0.25em] text-amber-600">
+                  {t.cinnamonSubtitle}
+                </p>
+
+                <h2 className="mt-4 text-3xl font-bold leading-tight text-blue-950 sm:text-4xl">
+                  {t.cinnamonTitle}
+                </h2>
+
+                <div className="mt-6 h-1 w-16 bg-amber-400" />
+
+                <p className="mt-6 text-base leading-8 text-slate-600">
+                  {t.cinnamonDescription}
+                </p>
+
+                <p className="mt-4 text-base leading-8 text-slate-600">
+                  {t.cinnamonDescription2}
+                </p>
+
+                <p className="mt-4 text-base leading-8 text-slate-600">
+                  {t.cinnamonDescription3}
+                </p>
+
+                <a
+                  href={`mailto:${email}?subject=${encodeURIComponent(
+                    language === "FR"
+                      ? "Demande d'informations - Cannelle"
+                      : "Product enquiry - Cinnamon"
+                  )}`}
+                  className="mt-8 inline-flex w-fit items-center justify-center gap-3 bg-amber-400 px-6 py-4 text-sm font-bold text-blue-950 transition hover:bg-amber-300"
+                >
+                  {t.details}
+                  <span aria-hidden="true">→</span>
+                </a>
+
+              </div>
+            </div>
+
+            {/* Galerie photos */}
+
+            <div className="border-t border-slate-200 px-6 py-8 sm:px-10">
+
+              <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-amber-600">
+                {t.cinnamonGallery}
+              </p>
+
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+                {[
+                  {
+                    src: "/images/cannelle2.jpg",
+                    alt:
+                      language === "FR"
+                        ? "Bâtons de cannelle"
+                        : "Cinnamon sticks",
+                  },
+                  {
+                    src: "/images/cannelle3.jpg",
+                    alt:
+                      language === "FR"
+                        ? "Cannelle de Madagascar"
+                        : "Madagascar cinnamon",
+                  },
+                  {
+                    src: "/images/cannelle-poudre.jpg",
+                    alt:
+                      language === "FR"
+                        ? "Poudre de cannelle"
+                        : "Cinnamon powder",
+                  },
+                ].map((photo) => (
+                  <button
+                    key={photo.src}
+                    type="button"
+                    onClick={() => setLightboxImage(photo)}
+                    className="group relative overflow-hidden rounded-xl bg-slate-100 text-left focus:outline-none focus:ring-4 focus:ring-amber-300"
+                    aria-label={
+                      language === "FR"
+                        ? `Agrandir : ${photo.alt}`
+                        : `Enlarge: ${photo.alt}`
+                    }
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      loading="lazy"
+                      className="h-64 w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+
+                    <span className="absolute bottom-3 right-3 rounded-full bg-blue-950/85 px-3 py-2 text-xs font-bold text-white">
+                      ⤢ {language === "FR" ? "Agrandir" : "Enlarge"}
+                    </span>
+                  </button>
+                ))}
+
+              </div>
+            </div>
+
+            {/* Informations générales */}
+
+            <div className="border-t border-slate-200 px-6 py-9 sm:px-10">
+
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-600">
+                {language === "FR"
+                  ? "Informations produit"
+                  : "Product information"}
+              </p>
+
+              <h3 className="mt-2 text-2xl font-bold text-blue-950">
+                {t.cinnamonInformation}
+              </h3>
+
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+
+                {[
+                  {
+                    title:
+                      language === "FR" ? "Catégorie" : "Category",
+                    value: t.cinnamonCategory,
+                  },
+                  {
+                    title:
+                      language === "FR" ? "Aspect" : "Appearance",
+                    value: t.cinnamonAppearance,
+                  },
+                  {
+                    title:
+                      language === "FR" ? "Utilisation" : "Uses",
+                    value: t.cinnamonUses,
+                  },
+                  {
+                    title:
+                      language === "FR"
+                        ? "Conditionnement et disponibilité"
+                        : "Packaging and availability",
+                    value: t.cinnamonPackaging,
+                  },
+                ].map((item, index) => (
+                  <div
+                    key={index}
+                    className="rounded-xl bg-slate-50 p-5"
+                  >
+                    <p className="text-sm font-bold text-blue-950">
+                      {item.title}
+                    </p>
+
+                    <p className="mt-2 text-sm leading-6 text-slate-600">
+                      {item.value}
+                    </p>
+                  </div>
+                ))}
+
+              </div>
+
+              <p className="mt-5 text-xs italic leading-5 text-slate-500">
+                {language === "FR"
+                  ? "Les spécifications, les volumes disponibles et les conditions de livraison sont à confirmer lors de la demande commerciale."
+                  : "Specifications, available volumes and delivery terms are to be confirmed during the business enquiry."}
+              </p>
+
+            </div>
+
+          </section>
+          ) : selectedCategory === "girofle" ? (
+          <section className="mt-12 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+
+            {/* Présentation principale du girofle */}
+
+            <div className="grid lg:grid-cols-2">
+
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxImage({
+                    src: "/images/girofle.jpg",
+                    alt: t.cloveTitle,
+                  })
+                }
+                className="group relative block min-h-[300px] cursor-zoom-in overflow-hidden bg-slate-100 text-left lg:min-h-[480px]"
+                aria-label={
+                  language === "FR"
+                    ? "Agrandir la photo du girofle"
+                    : "Enlarge cloves photo"
+                }
+              >
+                <img
+                  src="/images/girofle.jpg"
+                  alt={t.cloveTitle}
+                  className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+
+                <span className="absolute right-4 top-4 rounded-full bg-blue-950/85 px-4 py-2 text-xs font-bold text-white shadow">
+                  {language === "FR"
+                    ? "Cliquer pour agrandir ⤢"
+                    : "Click to enlarge ⤢"}
+                </span>
+
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/70 to-transparent p-6 sm:p-8">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/95 px-4 py-2 text-xs font-bold uppercase tracking-widest text-blue-950">
+                    <span className="h-2 w-2 rounded-full bg-amber-500" />
+                    {language === "FR" ? "Origine Madagascar" : "Origin Madagascar"}
+                  </span>
+                </div>
+              </button>
+
+              {/* Texte descriptif */}
+
+              <div className="flex flex-col justify-center px-6 py-9 sm:px-10 sm:py-12 lg:px-12">
+
+                <p className="text-xs font-bold tracking-[0.25em] text-amber-600">
+                  {t.cloveSubtitle}
+                </p>
+
+                <h2 className="mt-4 text-3xl font-bold leading-tight text-blue-950 sm:text-4xl">
+                  {t.cloveTitle}
+                </h2>
+
+                <div className="mt-6 h-1 w-16 bg-amber-400" />
+
+                <p className="mt-6 text-base leading-8 text-slate-600">
+                  {t.cloveDescription}
+                </p>
+
+                <p className="mt-4 text-base leading-8 text-slate-600">
+                  {t.cloveDescription2}
+                </p>
+
+                <p className="mt-4 text-base leading-8 text-slate-600">
+                  {t.cloveDescription3}
+                </p>
+
+                <a
+                  href={`mailto:${email}?subject=${encodeURIComponent(
+                    language === "FR"
+                      ? "Demande d'informations - Girofle"
+                      : "Product enquiry - Cloves"
+                  )}`}
+                  className="mt-8 inline-flex w-fit items-center justify-center gap-3 bg-amber-400 px-6 py-4 text-sm font-bold text-blue-950 transition hover:bg-amber-300"
+                >
+                  {t.details}
+                  <span aria-hidden="true">→</span>
+                </a>
+
+              </div>
+            </div>
+
+            {/* Galerie photos */}
+
+            <div className="border-t border-slate-200 px-6 py-8 sm:px-10">
+
+              <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-amber-600">
+                {t.cloveGallery}
+              </p>
+
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+                {[
+                  {
+                    src: "/images/girofle2.jpg",
+                    alt: language === "FR" ? "Girofle entier" : "Whole cloves",
+                  },
+                  {
+                    src: "/images/girofle3.jpg",
+                    alt: language === "FR" ? "Girofle de Madagascar" : "Madagascar cloves",
+                  },
+                  {
+                    src: "/images/girofle-poudre.jpg",
+                    alt: language === "FR" ? "Poudre de girofle" : "Clove powder",
+                  },
+                ].map((photo) => (
+                  <button
+                    key={photo.src}
+                    type="button"
+                    onClick={() => setLightboxImage(photo)}
+                    className="group relative overflow-hidden rounded-xl bg-slate-100 text-left focus:outline-none focus:ring-4 focus:ring-amber-300"
+                    aria-label={
+                      language === "FR"
+                        ? `Agrandir : ${photo.alt}`
+                        : `Enlarge: ${photo.alt}`
+                    }
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      loading="lazy"
+                      className="h-64 w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+
+                    <span className="absolute bottom-3 right-3 rounded-full bg-blue-950/85 px-3 py-2 text-xs font-bold text-white">
+                      ⤢ {language === "FR" ? "Agrandir" : "Enlarge"}
+                    </span>
+                  </button>
+                ))}
+
+              </div>
+            </div>
+
+            {/* Informations générales */}
+
+            <div className="border-t border-slate-200 px-6 py-9 sm:px-10">
+
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-600">
+                {language === "FR" ? "Informations produit" : "Product information"}
+              </p>
+
+              <h3 className="mt-2 text-2xl font-bold text-blue-950">
+                {t.cloveInformation}
+              </h3>
+
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+
+                {[
+                  {
+                    title: language === "FR" ? "Catégorie" : "Category",
+                    value: t.cloveCategory,
+                  },
+                  {
+                    title: language === "FR" ? "Aspect" : "Appearance",
+                    value: t.cloveAppearance,
+                  },
+                  {
+                    title: language === "FR" ? "Utilisation" : "Uses",
+                    value: t.cloveUses,
+                  },
+                  {
+                    title: language === "FR"
+                      ? "Conditionnement et disponibilité"
+                      : "Packaging and availability",
+                    value: t.clovePackaging,
+                  },
+                ].map((item, index) => (
+                  <div key={index} className="rounded-xl bg-slate-50 p-5">
+                    <p className="text-sm font-bold text-blue-950">
+                      {item.title}
+                    </p>
+
+                    <p className="mt-2 text-sm leading-6 text-slate-600">
+                      {item.value}
+                    </p>
+                  </div>
+                ))}
+
+              </div>
+
+              <p className="mt-5 text-xs italic leading-5 text-slate-500">
+                {language === "FR"
+                  ? "Les spécifications, les volumes disponibles et les conditions de livraison sont à confirmer lors de la demande commerciale."
+                  : "Specifications, available volumes and delivery terms are to be confirmed during the business enquiry."}
+              </p>
+
+            </div>
+
+          </section>
+              ) : selectedSpice ? (
+                <section className="mt-12 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                  {/* Présentation principale de l'épice sélectionnée */}
+                  <div className="grid lg:grid-cols-2">
+                    <button
+                      type="button"
+                      onClick={() => setLightboxImage({ src: selectedSpice.image, alt: selectedSpice.title })}
+                      className="group relative block min-h-[300px] cursor-zoom-in overflow-hidden bg-slate-100 text-left lg:min-h-[480px]"
+                      aria-label={language === "FR" ? `Agrandir la photo : ${selectedSpice.title}` : `Enlarge photo: ${selectedSpice.title}`}
+                    >
+                      <img
+                        src={selectedSpice.image}
+                        alt={selectedSpice.title}
+                        className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        loading="lazy"
+                        onError={(event) => {
+                          event.currentTarget.style.display = "none";
+                        }}
+                      />
+                      <span className="absolute right-4 top-4 rounded-full bg-blue-950/85 px-4 py-2 text-xs font-bold text-white shadow">
+                        {language === "FR" ? "Cliquer pour agrandir ⤢" : "Click to enlarge ⤢"}
+                      </span>
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/70 to-transparent p-6 sm:p-8">
+                        <span className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/95 px-4 py-2 text-xs font-bold uppercase tracking-widest text-blue-950">
+                          <span className="h-2 w-2 rounded-full bg-amber-500" />
+                          {language === "FR" ? "Origine Madagascar" : "Origin Madagascar"}
+                        </span>
+                      </div>
+                    </button>
+
+                    <div className="flex flex-col justify-center px-6 py-9 sm:px-10 sm:py-12 lg:px-12">
+                      <p className="text-xs font-bold tracking-[0.25em] text-amber-600">
+                        {selectedSpice.subtitle}
+                      </p>
+                      <h2 className="mt-4 text-3xl font-bold leading-tight text-blue-950 sm:text-4xl">
+                        {selectedSpice.title}
+                      </h2>
+                      <div className="mt-6 h-1 w-16 bg-amber-400" />
+                      {selectedSpice.description.map((paragraph, index) => (
+                        <p key={index} className="mt-6 text-base leading-8 text-slate-600">
+                          {paragraph}
+                        </p>
+                      ))}
+                      <a
+                        href={`mailto:${email}?subject=${encodeURIComponent(
+                          `${language === "FR" ? "Demande d'informations" : "Product enquiry"} - ${selectedSpice.title}`
+                        )}`}
+                        className="mt-8 inline-flex w-fit items-center justify-center gap-3 bg-amber-400 px-6 py-4 text-sm font-bold text-blue-950 transition hover:bg-amber-300"
+                      >
+                        {t.details}
+                        <span aria-hidden="true">→</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Informations générales */}
+                  <div className="border-t border-slate-200 px-6 py-9 sm:px-10">
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-600">
+                      {language === "FR" ? "Informations produit" : "Product information"}
+                    </p>
+                    <h3 className="mt-2 text-2xl font-bold text-blue-950">
+                      {language === "FR" ? `À propos de ${selectedSpice.title}` : `About ${selectedSpice.title}`}
+                    </h3>
+                    <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                      {[
+                        { title: language === "FR" ? "Catégorie" : "Category", value: language === "FR" ? "Épice" : "Spice" },
+                        { title: language === "FR" ? "Aspect" : "Appearance", value: selectedSpice.appearance },
+                        { title: language === "FR" ? "Utilisation" : "Uses", value: selectedSpice.uses },
+                        {
+                          title: language === "FR" ? "Conditionnement et disponibilité" : "Packaging and availability",
+                          value: language === "FR" ? "À confirmer selon la demande" : "To be confirmed according to the enquiry"
+                        }
+                      ].map((item) => (
+                        <div key={item.title} className="rounded-xl bg-slate-50 p-5">
+                          <p className="text-sm font-bold text-blue-950">{item.title}</p>
+                          <p className="mt-2 text-sm leading-6 text-slate-600">{item.value}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="mt-5 text-xs italic leading-5 text-slate-500">
+                      {language === "FR"
+                        ? "Les spécifications, les volumes disponibles et les conditions de livraison sont à confirmer lors de la demande commerciale."
+                        : "Specifications, available volumes and delivery terms are to be confirmed during the business enquiry."}
+                    </p>
+                  </div>
+                </section>
+              ) : (
+                <div className="mt-10 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {selectedProducts.map((product) => (
                   <article
                     key={product.id}
