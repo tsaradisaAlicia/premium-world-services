@@ -15,7 +15,7 @@ export default function Home() {
       eyebrow: "PREMIUM WORLD SERVICES",
       title: "L'excellence agricole de Madagascar, ouverte sur le monde.",
       description:
-        "Votre partenaire pour l'exportation de vanille et de produits agricoles. Nous créons des relations commerciales durables fondées sur la qualité, la confiance et le professionnalisme.",
+        "Bienvenue dans notre univers dédié aux passionnés de gastronomie et aux amoureux de saveurs authentiques. Notre mission: sublimer vos plats grâces à des épices bio de Madagascar, pures et riches en arômes",
       discover: "Découvrir nos produits",
       learnMore: "En savoir plus",
       introLabel: "QUI SOMMES-NOUS ?",
@@ -175,8 +175,8 @@ export default function Home() {
     { label: t.home, href: "#accueil" },
     { label: t.about, href: "/about" },
     { label: t.products, href: "/products" },
-    { label: t.services, href: "#engagements" },
-    { label: t.contact, href: "#contact" },
+    { label: t.services, href: "/services" },
+    { label: t.contact, href: "/contact" },
   ];
 
   return (

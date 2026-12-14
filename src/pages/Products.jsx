@@ -6,6 +6,7 @@ export default function Products() {
   const [selectedCategory, setSelectedCategory] = useState("vanille");
   const [lightboxImage, setLightboxImage] = useState(null);
   const [spicesOpen, setSpicesOpen] = useState(false);
+  const [beansOpen, setBeansOpen] = useState(false);
 
   const content = {
     FR: {
@@ -484,6 +485,7 @@ export default function Products() {
   const menus = [
     { id: "vanille", label: t.vanillaMenu },
     { id: "pois-cap", label: t.peasMenu },
+    { id: "mais", label: language === "FR" ? "Maïs" : "Maize" },
   ];
 
   const spiceMenus = [
@@ -497,6 +499,12 @@ export default function Products() {
     { id: "coriandre", label: language === "FR" ? "Coriandre" : "Coriander" },
     { id: "muscade", label: language === "FR" ? "Noix de muscade" : "Nutmeg" },
     { id: "piments", label: language === "FR" ? "Piments" : "Chili peppers" },
+  ];
+
+  const beanMenus = [
+    { id: "haricots-blancs", label: language === "FR" ? "Haricots blancs" : "White beans" },
+    { id: "haricots-rouges", label: language === "FR" ? "Haricots rouges" : "Red beans" },
+    { id: "cornille", label: language === "FR" ? "Cornille" : "Cowpeas (Black-eyed peas)" },
   ];
 
   // Fiches réutilisables pour les nouvelles épices.
@@ -539,7 +547,7 @@ export default function Products() {
       uses: language === "FR" ? "Cuisine, mélanges d’épices et assaisonnements" : "Cooking, spice blends and seasonings",
     },
     "poivre-noir": {
-      title: language === "FR" ? "Poivre noir" : "Black Pepper",
+      title: language === "FR" ? "Poivre noir de Madagascar" : "Madagascar Black Pepper",
       subtitle: language === "FR" ? "ÉPICE — POIVRE NOIR" : "SPICE — BLACK PEPPER",
       image: "/images/poivre-noir.jpg",
       description: language === "FR"
@@ -557,7 +565,7 @@ export default function Products() {
       uses: language === "FR" ? "Assaisonnement et préparations culinaires" : "Seasoning and culinary preparations",
     },
     "poivre-blanc": {
-      title: language === "FR" ? "Poivre blanc" : "White Pepper",
+      title: language === "FR" ? "Poivre blanc de Madagascar" : "Madagascar White Pepper",
       subtitle: language === "FR" ? "ÉPICE — POIVRE BLANC" : "SPICE — WHITE PEPPER",
       image: "/images/poivre-blanc.jpg",
       description: language === "FR"
@@ -575,7 +583,7 @@ export default function Products() {
       uses: language === "FR" ? "Sauces, assaisonnements et préparations culinaires" : "Sauces, seasoning and culinary preparations",
     },
     coriandre: {
-      title: language === "FR" ? "Coriandre" : "Coriander",
+      title: language === "FR" ? "Coriandre de Madagascar" : "Madagascar Coriander",
       subtitle: language === "FR" ? "ÉPICE — CORIANDRE" : "SPICE — CORIANDER",
       image: "/images/coriandre.jpg",
       description: language === "FR"
@@ -593,7 +601,7 @@ export default function Products() {
       uses: language === "FR" ? "Préparations culinaires et mélanges d’épices" : "Culinary preparations and spice blends",
     },
     muscade: {
-      title: language === "FR" ? "Noix de muscade" : "Nutmeg",
+      title: language === "FR" ? "Noix de muscade de Madagascar" : "Madagascar Nutmeg",
       subtitle: language === "FR" ? "ÉPICE — NOIX DE MUSCADE" : "SPICE — NUTMEG",
       image: "/images/noix-muscade.jpg",
       description: language === "FR"
@@ -630,6 +638,84 @@ export default function Products() {
     },
   };
 
+  const additionalBeans = {
+    "haricots-blancs": {
+      title: language === "FR" ? "Haricots blancs secs" : "Dried White Beans",
+      subtitle: language === "FR" ? "LÉGUMINEUSE — HARICOTS BLANCS" : "LEGUME — WHITE BEANS",
+      image: "/images/haricots-blancs.jpg",
+      description: language === "FR"
+        ? [
+            "Les haricots blancs secs sont des légumineuses appréciées pour leur texture et leur polyvalence en cuisine. Ils entrent dans la préparation de nombreux plats et peuvent être proposés aux acheteurs selon les caractéristiques recherchées.",
+            "La qualité, le calibre, le taux d’humidité, le tri et le conditionnement peuvent être précisés selon les exigences de chaque commande.",
+            "Pour connaître les disponibilités, les spécifications et les conditions commerciales, veuillez contacter notre équipe."
+          ]
+        : [
+            "Dried white beans are legumes valued for their texture and versatility in cooking. They are used in many dishes and can be offered to buyers according to their requested specifications.",
+            "Quality, size, moisture level, sorting and packaging can be specified according to each order's requirements.",
+            "For information about availability, specifications and commercial terms, please contact our team."
+          ],
+      appearance: language === "FR" ? "Graines sèches de couleur blanche ou crème" : "Dried white or cream-coloured seeds",
+      uses: language === "FR" ? "Soupes, ragoûts et plats cuisinés" : "Soups, stews and cooked dishes",
+    },
+    "haricots-rouges": {
+      title: language === "FR" ? "Haricots rouges secs" : "Dried Red Beans",
+      subtitle: language === "FR" ? "LÉGUMINEUSE — HARICOTS ROUGES" : "LEGUME — RED BEANS",
+      image: "/images/haricots-rouges.jpg",
+      description: language === "FR"
+        ? [
+            "Les haricots rouges secs sont des légumineuses reconnues pour leur couleur caractéristique et leur utilisation dans de nombreuses recettes. Ils constituent un produit destiné aux marchés alimentaires et aux échanges commerciaux.",
+            "Le calibre, l’aspect, le tri, le taux d’humidité et le conditionnement peuvent être définis selon les besoins de l’acheteur.",
+            "Pour connaître les disponibilités et les conditions commerciales, nous vous invitons à contacter notre équipe."
+          ]
+        : [
+            "Dried red beans are legumes recognised for their distinctive colour and use in many recipes. They are a food product suitable for commercial markets and trade.",
+            "Size, appearance, sorting, moisture level and packaging can be defined according to the buyer's requirements.",
+            "For information about availability and commercial terms, please contact our team."
+          ],
+      appearance: language === "FR" ? "Graines sèches rouges" : "Dried red seeds",
+      uses: language === "FR" ? "Plats mijotés, salades et préparations culinaires" : "Stews, salads and culinary preparations",
+    },
+    "cornille": {
+      title: language === "FR" ? "Cornille sec" : "Dried Cowpeas (Black-eyed Peas)",
+      subtitle: language === "FR" ? "LÉGUMINEUSE — CORNILLE" : "LEGUME — COWPEAS",
+      image: "/images/cornille.jpg",
+      description: language === "FR"
+        ? [
+            "Le cornille, également connu sous le nom de niébé ou de haricot à œil noir, est une légumineuse appréciée dans de nombreuses préparations culinaires. Il fait partie des produits agricoles pouvant être proposés aux acheteurs et partenaires commerciaux.",
+            "La qualité, le calibre, le tri, le taux d’humidité et le conditionnement peuvent être précisés selon les exigences de chaque commande.",
+            "Pour connaître les disponibilités, les spécifications et les conditions commerciales, veuillez contacter notre équipe."
+          ]
+        : [
+            "Cowpeas, also known as black-eyed peas, are legumes used in a variety of culinary preparations. They are among the agricultural products that can be offered to buyers and business partners.",
+            "Quality, size, sorting, moisture level and packaging can be specified according to each order's requirements.",
+            "For information about availability, specifications and commercial terms, please contact our team."
+          ],
+      appearance: language === "FR" ? "Graines sèches généralement crème avec un œil noir" : "Dried seeds, usually cream-coloured with a black eye",
+      uses: language === "FR" ? "Ragoûts, soupes, salades et plats traditionnels" : "Stews, soups, salads and traditional dishes",
+    },
+  };
+
+  const additionalMaize = {
+    title: language === "FR" ? "Maïs de Madagascar" : "Madagascar Maize",
+    subtitle: language === "FR" ? "CÉRÉALE — MAÏS" : "CEREAL — MAIZE",
+    image: "/images/mais.jpg",
+    description: language === "FR"
+      ? [
+          "Le maïs est une céréale largement utilisée dans l’alimentation humaine et animale. Il fait partie des produits agricoles pouvant être proposés par Premium World Services aux acheteurs et partenaires commerciaux.",
+          "Les grains peuvent être destinés à différents usages selon leur qualité, leur variété, leur taux d’humidité et les exigences de l’acheteur. Le tri, le calibre et le conditionnement peuvent être définis selon chaque commande.",
+          "Pour connaître les disponibilités, les spécifications, les volumes et les conditions commerciales, veuillez contacter notre équipe."
+        ]
+      : [
+          "Maize, also known as corn, is a cereal widely used for human and animal consumption. It is among the agricultural products that Premium World Services can offer to buyers and business partners.",
+          "The kernels may be intended for different uses depending on their quality, variety, moisture level and the buyer’s requirements. Sorting, size and packaging can be defined for each order.",
+          "For information about availability, specifications, volumes and commercial terms, please contact our team."
+        ],
+    appearance: language === "FR" ? "Grains de maïs secs, de couleur variable selon la variété" : "Dried maize kernels, with colour varying by variety",
+    uses: language === "FR" ? "Alimentation humaine et animale, farines et préparations culinaires" : "Human and animal food, flour and culinary preparations",
+  };
+
+  const selectedBean = additionalBeans[selectedCategory];
+  const selectedMaize = selectedCategory === "mais" ? additionalMaize : null;
   const selectedSpice = additionalSpices[selectedCategory];
 
   const selectedProducts = products.filter(
@@ -674,7 +760,7 @@ export default function Products() {
               {t.products}
             </Link>
             <a
-              href="/#engagements"
+              href="/services"
               className="text-sm font-medium text-slate-600 transition hover:text-blue-900"
             >
               {t.services}
@@ -754,6 +840,7 @@ export default function Products() {
                       onClick={() => {
                         setSelectedCategory(menu.id);
                         setSpicesOpen(false);
+                        setBeansOpen(false);
                       }}
                       className={`border px-5 py-3 text-sm font-bold transition sm:px-7 ${
                         selectedCategory === menu.id
@@ -791,6 +878,45 @@ export default function Products() {
                             onClick={() => {
                               setSelectedCategory(menu.id);
                               setSpicesOpen(false);
+                            }}
+                            className={`block w-full px-5 py-3 text-left text-sm font-semibold transition ${
+                              selectedCategory === menu.id
+                                ? "bg-blue-950 text-white"
+                                : "text-slate-700 hover:bg-amber-50 hover:text-blue-950"
+                            }`}
+                            aria-pressed={selectedCategory === menu.id}
+                          >
+                            {menu.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="relative">
+                    <button
+                      type="button"
+                      onClick={() => setBeansOpen((open) => !open)}
+                      className={`flex items-center gap-3 border px-5 py-3 text-sm font-bold transition sm:px-7 ${
+                        beanMenus.some((item) => item.id === selectedCategory)
+                          ? "border-blue-950 bg-blue-950 text-white"
+                          : "border-slate-300 bg-white text-slate-700 hover:border-amber-400 hover:text-blue-950"
+                      }`}
+                      aria-expanded={beansOpen}
+                      aria-haspopup="true"
+                    >
+                      {language === "FR" ? "Haricots" : "Beans"}
+                      <span aria-hidden="true" className={`transition ${beansOpen ? "rotate-180" : ""}`}>⌄</span>
+                    </button>
+                    {beansOpen && (
+                      <div className="absolute left-1/2 top-full z-50 mt-2 max-h-[65vh] w-64 -translate-x-1/2 overflow-y-auto border border-slate-200 bg-white py-2 shadow-xl">
+                        {beanMenus.map((menu) => (
+                          <button
+                            key={menu.id}
+                            type="button"
+                            onClick={() => {
+                              setSelectedCategory(menu.id);
+                              setBeansOpen(false);
                             }}
                             className={`block w-full px-5 py-3 text-left text-sm font-semibold transition ${
                               selectedCategory === menu.id
@@ -1623,6 +1749,130 @@ export default function Products() {
             </div>
 
           </section>
+              ) : selectedBean ? (
+                <section className="mt-12 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                  <div className="grid lg:grid-cols-2">
+                    <button
+                      type="button"
+                      onClick={() => setLightboxImage({ src: selectedBean.image, alt: selectedBean.title })}
+                      className="group relative block min-h-[300px] cursor-zoom-in overflow-hidden bg-slate-100 text-left lg:min-h-[480px]"
+                      aria-label={language === "FR" ? `Agrandir la photo : ${selectedBean.title}` : `Enlarge photo: ${selectedBean.title}`}
+                    >
+                      <img
+                        src={selectedBean.image}
+                        alt={selectedBean.title}
+                        className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        loading="lazy"
+                        onError={(event) => { event.currentTarget.style.display = "none"; }}
+                      />
+                      <span className="absolute right-4 top-4 rounded-full bg-blue-950/85 px-4 py-2 text-xs font-bold text-white shadow">
+                        {language === "FR" ? "Cliquer pour agrandir ⤢" : "Click to enlarge ⤢"}
+                      </span>
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/70 to-transparent p-6 sm:p-8">
+                        <span className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/95 px-4 py-2 text-xs font-bold uppercase tracking-widest text-blue-950">
+                          <span className="h-2 w-2 rounded-full bg-amber-500" />
+                          {language === "FR" ? "Origine Madagascar" : "Origin Madagascar"}
+                        </span>
+                      </div>
+                    </button>
+                    <div className="flex flex-col justify-center px-6 py-9 sm:px-10 sm:py-12 lg:px-12">
+                      <p className="text-xs font-bold tracking-[0.25em] text-amber-600">{selectedBean.subtitle}</p>
+                      <h2 className="mt-4 text-3xl font-bold leading-tight text-blue-950 sm:text-4xl">{selectedBean.title}</h2>
+                      <div className="mt-6 h-1 w-16 bg-amber-400" />
+                      {selectedBean.description.map((paragraph, index) => (
+                        <p key={index} className="mt-6 text-base leading-8 text-slate-600">{paragraph}</p>
+                      ))}
+                      <a
+                        href={`mailto:${email}?subject=${encodeURIComponent(`${language === "FR" ? "Demande d'informations" : "Product enquiry"} - ${selectedBean.title}`)}`}
+                        className="mt-8 inline-flex w-fit items-center justify-center gap-3 bg-amber-400 px-6 py-4 text-sm font-bold text-blue-950 transition hover:bg-amber-300"
+                      >
+                        {t.details}<span aria-hidden="true">→</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div className="border-t border-slate-200 px-6 py-9 sm:px-10">
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-600">{language === "FR" ? "Informations produit" : "Product information"}</p>
+                    <h3 className="mt-2 text-2xl font-bold text-blue-950">{language === "FR" ? `À propos de ${selectedBean.title}` : `About ${selectedBean.title}`}</h3>
+                    <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                      {[
+                        { title: language === "FR" ? "Catégorie" : "Category", value: language === "FR" ? "Légumineuse" : "Legume" },
+                        { title: language === "FR" ? "Aspect" : "Appearance", value: selectedBean.appearance },
+                        { title: language === "FR" ? "Utilisation" : "Uses", value: selectedBean.uses },
+                        { title: language === "FR" ? "Conditionnement et disponibilité" : "Packaging and availability", value: language === "FR" ? "À confirmer selon la demande" : "To be confirmed according to the enquiry" }
+                      ].map((item) => (
+                        <div key={item.title} className="rounded-xl bg-slate-50 p-5">
+                          <p className="text-sm font-bold text-blue-950">{item.title}</p>
+                          <p className="mt-2 text-sm leading-6 text-slate-600">{item.value}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="mt-5 text-xs italic leading-5 text-slate-500">
+                      {language === "FR" ? "Les spécifications, les volumes disponibles et les conditions de livraison sont à confirmer lors de la demande commerciale." : "Specifications, available volumes and delivery terms are to be confirmed during the business enquiry."}
+                    </p>
+                  </div>
+                </section>
+              ) : selectedMaize ? (
+                <section className="mt-12 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                  <div className="grid lg:grid-cols-2">
+                    <button
+                      type="button"
+                      onClick={() => setLightboxImage({ src: selectedMaize.image, alt: selectedMaize.title })}
+                      className="group relative block min-h-[300px] cursor-zoom-in overflow-hidden bg-slate-100 text-left lg:min-h-[480px]"
+                      aria-label={language === "FR" ? `Agrandir la photo : ${selectedMaize.title}` : `Enlarge photo: ${selectedMaize.title}`}
+                    >
+                      <img
+                        src={selectedMaize.image}
+                        alt={selectedMaize.title}
+                        className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        loading="lazy"
+                        onError={(event) => { event.currentTarget.style.display = "none"; }}
+                      />
+                      <span className="absolute right-4 top-4 rounded-full bg-blue-950/85 px-4 py-2 text-xs font-bold text-white shadow">
+                        {language === "FR" ? "Cliquer pour agrandir ⤢" : "Click to enlarge ⤢"}
+                      </span>
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/70 to-transparent p-6 sm:p-8">
+                        <span className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/95 px-4 py-2 text-xs font-bold uppercase tracking-widest text-blue-950">
+                          <span className="h-2 w-2 rounded-full bg-amber-500" />
+                          {language === "FR" ? "Origine Madagascar" : "Origin Madagascar"}
+                        </span>
+                      </div>
+                    </button>
+                    <div className="flex flex-col justify-center px-6 py-9 sm:px-10 sm:py-12 lg:px-12">
+                      <p className="text-xs font-bold tracking-[0.25em] text-amber-600">{selectedMaize.subtitle}</p>
+                      <h2 className="mt-4 text-3xl font-bold leading-tight text-blue-950 sm:text-4xl">{selectedMaize.title}</h2>
+                      <div className="mt-6 h-1 w-16 bg-amber-400" />
+                      {selectedMaize.description.map((paragraph, index) => (
+                        <p key={index} className="mt-6 text-base leading-8 text-slate-600">{paragraph}</p>
+                      ))}
+                      <a
+                        href={`mailto:${email}?subject=${encodeURIComponent(`${language === "FR" ? "Demande d'informations" : "Product enquiry"} - ${selectedMaize.title}`)}`}
+                        className="mt-8 inline-flex w-fit items-center justify-center gap-3 bg-amber-400 px-6 py-4 text-sm font-bold text-blue-950 transition hover:bg-amber-300"
+                      >
+                        {t.details}<span aria-hidden="true">→</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div className="border-t border-slate-200 px-6 py-9 sm:px-10">
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-600">{language === "FR" ? "Informations produit" : "Product information"}</p>
+                    <h3 className="mt-2 text-2xl font-bold text-blue-950">{language === "FR" ? `À propos de ${selectedMaize.title}` : `About ${selectedMaize.title}`}</h3>
+                    <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                      {[
+                        { title: language === "FR" ? "Catégorie" : "Category", value: language === "FR" ? "Céréale" : "Cereal" },
+                        { title: language === "FR" ? "Aspect" : "Appearance", value: selectedMaize.appearance },
+                        { title: language === "FR" ? "Utilisation" : "Uses", value: selectedMaize.uses },
+                        { title: language === "FR" ? "Conditionnement et disponibilité" : "Packaging and availability", value: language === "FR" ? "À confirmer selon la demande" : "To be confirmed according to the enquiry" }
+                      ].map((item) => (
+                        <div key={item.title} className="rounded-xl bg-slate-50 p-5">
+                          <p className="text-sm font-bold text-blue-950">{item.title}</p>
+                          <p className="mt-2 text-sm leading-6 text-slate-600">{item.value}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="mt-5 text-xs italic leading-5 text-slate-500">
+                      {language === "FR" ? "Les spécifications, les volumes disponibles et les conditions de livraison sont à confirmer lors de la demande commerciale." : "Specifications, available volumes and delivery terms are to be confirmed during the business enquiry."}
+                    </p>
+                  </div>
+                </section>
               ) : selectedSpice ? (
                 <section className="mt-12 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                   {/* Présentation principale de l'épice sélectionnée */}
@@ -1898,18 +2148,12 @@ export default function Products() {
               <Link to="/products" className="transition hover:text-amber-400">
                 {t.products}
               </Link>
-              <a
-                href="/#engagements"
-                className="transition hover:text-amber-400"
-              >
+              <Link to="/services" className="transition hover:text-amber-400">
                 {t.services}
-              </a>
-              <a
-                href={`mailto:${email}`}
-                className="transition hover:text-amber-400"
-              >
+              </Link>
+              <Link to="/contact" className="transition hover:text-amber-400">
                 {t.contact}
-              </a>
+              </Link>
             </div>
           </div>
 
