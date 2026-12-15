@@ -662,7 +662,9 @@ ${formData.message}`
               className="mt-3 inline-block break-all text-sm text-slate-400 transition hover:text-amber-400"
             >
               contact@premium-world-services.com
+              
             </a>
+            <p>+261 34 09 545 15</p>
           </div>
 
         </div>
