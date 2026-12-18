@@ -28,21 +28,21 @@ export default function Services() {
       servicesLabel: "CE QUE NOUS PROPOSONS",
       servicesTitle: "Nos domaines d'activité",
       servicesText:
-        "Nous proposons un accompagnement commercial adapté aux besoins de nos clients et partenaires.",
+        "Nous offrons un accompagnement commercial sur mesure, parfaitement aligné sur les objectifs de nos clients et partenaires.",
 
-      service1: "Commercialisation des produits agricoles",
+      service1: "Commercialisation des produits agricoles bio",
       service1Text:
-        "Nous commercialisons des produits agricoles et des épices d'origine malgache auprès de clients nationaux et internationaux.",
+        "Nous commercialisons des produits agricoles et des épices d'origine Madagascar auprès de clients nationaux et internationaux.",
 
       service2: "Exportation internationale",
       service2Text:
-        "Nous vendons des produits d'origine malgache aux acheteurs internationaux et organisons leur expédition depuis Madagascar vers leurs destinations.",
+        "Nous livrons nos graines et nos épices aux déstinations selon le choix de nos clients partout dans le monde.",
 
-      service3: "Approvisionnement en produits",
+      service3: "Tarification sur mesure",
       service3Text:
         "Nous étudions les demandes de nos clients afin de proposer des produits, des quantités et des solutions d'approvisionnement adaptés à leurs besoins.",
 
-      service4: "Partenariats commerciaux",
+      service4: "Partenariats",
       service4Text:
         "Nous développons des relations commerciales avec les fournisseurs, producteurs et acheteurs afin de favoriser des collaborations durables.",
 
@@ -105,21 +105,21 @@ export default function Services() {
       servicesLabel: "WHAT WE OFFER",
       servicesTitle: "Our business activities",
       servicesText:
-        "We provide commercial support tailored to the needs of our customers and partners.",
+        "We offer tailored commercial support, perfectly aligned with the goals of our clients and partners.",
 
-      service1: "Agricultural Product Marketing",
+      service1: "Organic Agricultural Product Marketing",
       service1Text:
-        "We market agricultural products and spices of Madagascar origin to national and international customers.",
+        "We market organic agricultural products and spices of Madagascar origin to national and international customers.",
 
       service2: "International Export",
       service2Text:
-        "We sell Madagascar products to international buyers and organize their shipment from Madagascar to their destinations.",
+        "We deliver our seeds and spices worldwide, directly to the destinations chosen by our clients.",
 
-      service3: "Product Sourcing",
+      service3: "Customized Pricing",
       service3Text:
         "We review customer inquiries to propose products, quantities and sourcing solutions suited to their requirements.",
 
-      service4: "Business Partnerships",
+      service4: "Partnerships",
       service4Text:
         "We develop business relationships with suppliers, producers and buyers to encourage lasting cooperation.",
 

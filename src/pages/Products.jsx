@@ -95,9 +95,9 @@ export default function Products() {
       communication: "Communication claire",
       communicationDescription:
         "Nous privilégions des échanges professionnels et transparents avec nos partenaires commerciaux.",
-      partnership: "Relations durables",
+      partnership: "Institutionnel et rassurant",
       partnershipDescription:
-        "Nous souhaitons construire des relations commerciales fondées sur la confiance et une bonne coordination.",
+        "Nous bâtissons des partenariats commerciaux pérennes, fondés sur la confiance mutuelle et une coordination exemplaire.",
       ctaTitle: "Vous recherchez des produits agricoles de Madagascar ?",
       ctaDescription:
         "Présentez-nous votre besoin. Notre équipe pourra étudier votre demande et échanger avec vous sur les possibilités commerciales.",
@@ -232,9 +232,9 @@ export default function Products() {
       communication: "Clear Communication",
       communicationDescription:
         "We value professional and transparent exchanges with our business partners.",
-      partnership: "Long-Term Relationships",
+      partnership: "Institutional and reassuring",
       partnershipDescription:
-        "We aim to build business relationships based on trust and effective coordination.",
+        "We build sustainable business partnerships based on mutual trust and seamless coordination",
       ctaTitle: "Looking for agricultural products from Madagascar?",
       ctaDescription:
         "Tell us about your requirements. Our team can review your enquiry and discuss potential business opportunities with you.",
