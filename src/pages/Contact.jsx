@@ -664,7 +664,7 @@ ${formData.message}`
               contact@premium-world-services.com
               
             </a>
-            <p>+261 34 09 545 15</p>
+            <p className="mt-5 text-sm text-slate-400">+261 34 09 545 15</p>
           </div>
 
         </div>

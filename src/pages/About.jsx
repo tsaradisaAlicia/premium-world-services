@@ -480,6 +480,7 @@ export default function About() {
             >
               contact@premium-world-services.com
             </a>
+            <p className="mt-5 text-sm text-slate-400">+261 34 09 545 15</p>
           </div>
 
         </div>
